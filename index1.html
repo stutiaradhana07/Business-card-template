@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Card Template</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Cropper CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style1.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#">BizCards</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section text-center py-5">
+    <div class="container">
+      <h1 class="display-5 fw-bold text-dark">Professional Business Card Templates</h1>
+      <p class="lead text-muted">Get inspired with our samples or create your own</p>
+    </div>
+  </header>
+
+  <!-- Sample Cards Section -->
+  <section id="sampleCards" class="py-5">
+    <div class="container">
+
+      <!-- Section Heading -->
+      <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark">Explore Our Sample Business Cards</h2>
+        <p class="text-muted">See how your card could look before creating your own personalized design</p>
+      </div>
+
+      <!-- Cards -->
+      <div class="row justify-content-center g-4">
+
+        <!-- Sarah -->
+        <div class="col-md-4">
+          <div class="business-card floating-card">
+            <div class="card-header"></div>
+            <img src="images/sarah.jpg" alt="Sarah Mathew" class="profile-pic">
+            <h4 class="name">Sarah Mathew</h4>
+            <p class="title">Marketing Specialist</p>
+            <div class="contact-info">
+              <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+              <p><i class="fas fa-envelope"></i> sarah.mathew@email.com</p>
+              <p><i class="fas fa-globe"></i> www.sarahmathew.com</p>
+            </div>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Liza -->
+        <div class="col-md-4">
+          <div class="business-card floating-card">
+            <div class="card-header"></div>
+            <img src="images/liza.jpg" alt="Liza Reynold" class="profile-pic">
+            <h4 class="name">Liza Reynold</h4>
+            <p class="title">Graphic Designer</p>
+            <div class="contact-info">
+              <p><i class="fas fa-phone"></i> +91 91234 56789</p>
+              <p><i class="fas fa-envelope"></i> liza.reynold@email.com</p>
+              <p><i class="fas fa-globe"></i> www.lizareynold.com</p>
+            </div>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-dribbble"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tom -->
+        <div class="col-md-4">
+          <div class="business-card floating-card">
+            <div class="card-header"></div>
+            <img src="images/tom.jpg" alt="Tom Elias" class="profile-pic">
+            <h4 class="name">Tom Elias</h4>
+            <p class="title">Software Engineer</p>
+            <div class="contact-info">
+              <p><i class="fas fa-phone"></i> +91 99887 66554</p>
+              <p><i class="fas fa-envelope"></i> tom.elias@email.com</p>
+              <p><i class="fas fa-globe"></i> www.tomelias.dev</p>
+            </div>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Button to go to generator -->
+      <div class="text-center mt-5">
+        <button id="createBtn" class="btn btn-primary btn-lg">Create Your Own Card</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Generator Section (hidden at first) -->
+  <section id="generatorSection" class="generator-section py-5 d-none">
+    <div class="container">
+      <div class="row g-5">
+        
+        <!-- Form -->
+        <div class="col-md-5">
+          <h4 class="mb-3">Enter Your Details</h4>
+          <form id="cardForm">
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="name" placeholder="John Doe">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Job Title</label>
+              <input type="text" class="form-control" id="title" placeholder="Web Developer">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="text" class="form-control" id="phone" placeholder="+91 98765 43210">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" placeholder="example@email.com">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Website</label>
+              <input type="text" class="form-control" id="website" placeholder="www.myportfolio.com">
+            </div>
+
+            <!-- Profile Picture Upload -->
+            <div class="mb-3">
+              <label class="form-label">Upload Profile Picture</label>
+              <input type="file" class="form-control" id="profilePic" accept="image/*">
+              <button type="button" id="resetPic" class="btn btn-outline-secondary btn-sm mt-2">Reset to Default</button>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">LinkedIn</label>
+              <input type="text" class="form-control" id="linkedin" placeholder="linkedin.com/in/username">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Twitter</label>
+              <input type="text" class="form-control" id="twitter" placeholder="twitter.com/username">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Facebook</label>
+              <input type="text" class="form-control" id="facebook" placeholder="facebook.com/username">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Instagram</label>
+              <input type="text" class="form-control" id="instagram" placeholder="instagram.com/username">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">GitHub</label>
+              <input type="text" class="form-control" id="github" placeholder="github.com/username">
+            </div>
+
+            <button type="button" id="generateBtn" class="btn btn-success mt-2">Generate Card</button>
+            <button type="button" id="downloadBtn" class="btn btn-outline-primary mt-3">Download Card</button>
+          </form>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="col-md-7">
+          <h4 class="mb-3">Live Preview</h4>
+          <div class="business-card" id="previewCard">
+            <div class="card-header"></div>
+            <img src="images/default-user.png" alt="Profile" class="profile-pic" id="previewPic">
+            <h4 class="name" id="previewName">Your Name</h4>
+            <p class="title" id="previewTitle">Your Job Title</p>
+            <div class="contact-info">
+              <p><i class="fas fa-phone"></i> <span id="previewPhone">Phone Number</span></p>
+              <p><i class="fas fa-envelope"></i> <span id="previewEmail">Email Address</span></p>
+              <p><i class="fas fa-globe"></i> <span id="previewWebsite">Website</span></p>
+            </div>
+            <div class="social-icons" id="previewSocials">
+              <!-- Social icons generated dynamically -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Cropper Modal -->
+  <div class="modal fade" id="cropperModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Crop Your Profile Picture</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="img-container">
+            <img id="cropperImage" style="max-width: 100%;">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cropImageBtn" class="btn btn-primary">Set Image</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer text-center py-4 bg-light">
+    <p class="mb-0">© 2025 BizCards. All rights reserved.</p>
+  </footer>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Cropper JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="javascript/script1.js"></script>
+</body>
+</html>
